@@ -1,0 +1,42 @@
+"""Create deterministic profiled agents without population evolution."""
+
+from codontrace import AgentFactory, AgentProfile, InitializationConfig, World2D
+
+world = World2D(width=12, height=8)
+
+agents = AgentFactory.create_many(
+    world=world,
+    config=InitializationConfig(
+        count=12,
+        seed=42,
+        genome_strategy="profiled_random",
+        placement_strategy="poisson_disk",
+        min_distance=2,
+        profiles=(
+            AgentProfile(
+                name="explorer",
+                count=4,
+                genome_length=8,
+                initial_atp=4.0,
+                preferred_codons=("101", "011"),
+            ),
+            AgentProfile(
+                name="collector",
+                count=4,
+                genome_length=6,
+                initial_atp=6.0,
+                preferred_codons=("111", "001"),
+            ),
+            AgentProfile(
+                name="conserver",
+                count=4,
+                genome_length=4,
+                initial_atp=8.0,
+                preferred_codons=("000",),
+            ),
+        ),
+    ),
+)
+
+for agent in agents:
+    print(agent.id, agent.profile, agent.position, agent.genome.pretty())
