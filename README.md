@@ -1,5 +1,8 @@
 # CodonTrace
 
+> This repository is an early CodonTrace prototype. The active public research release is now maintained at: https://github.com/Parvaz-Jamei/codontrace-genesis
+
+
 ![CI](https://github.com/parvaz-jamei/codontrace/actions/workflows/ci.yml/badge.svg)
 ![Python](https://img.shields.io/pypi/pyversions/codontrace)
 ![License](https://img.shields.io/pypi/l/codontrace)
